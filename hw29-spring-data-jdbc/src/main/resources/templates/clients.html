@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Клиенты</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        form { display: grid; gap: .75rem; margin-bottom: 2rem; }
+        label { display: grid; gap: .25rem; font-size: .9rem; }
+        input { padding: .5rem; font-size: 1rem; }
+        button { padding: .6rem; font-size: 1rem; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ccc; padding: .5rem; text-align: left; }
+        th { background: #f3f3f3; }
+        .empty { color: #777; }
+    </style>
+</head>
+<body>
+
+<h2>Новый клиент</h2>
+<form th:action="@{/admin/users}" th:object="${clientForm}" method="post">
+    <label>Имя
+        <input type="text" th:field="*{name}" required>
+    </label>
+    <label>Улица
+        <input type="text" th:field="*{street}">
+    </label>
+    <label>Телефоны (через запятую)
+        <input type="text" th:field="*{phones}" placeholder="+7 920 234 5678, 8 931 123 4567">
+    </label>
+    <button type="submit">Создать</button>
+</form>
+
+<h2>Все клиенты</h2>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Имя</th>
+        <th>Адрес</th>
+        <th>Телефоны</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="client : ${clients}">
+        <td th:text="${client.id}">1</td>
+        <td th:text="${client.name}">Имя</td>
+        <td th:text="${client.address?.street()}">Улица</td>
+        <td>
+            <span th:each="phone, st : ${client.phones}">
+                <span th:text="${phone.number()}">123</span><span th:unless="${st.last}">, </span>
+            </span>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(clients)}">
+        <td colspan="4" class="empty">Клиентов пока нет</td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
