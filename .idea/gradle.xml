@@ -19,6 +19,7 @@
             <option value="$PROJECT_DIR$/hw23-cache" />
             <option value="$PROJECT_DIR$/hw25-web-server" />
             <option value="$PROJECT_DIR$/hw26-DI-IoC" />
+            <option value="$PROJECT_DIR$/hw29-spring-data-jdbc" />
           </set>
         </option>
         <option name="myGradleHome" value="C:\tools\gradle-6.7.1" />
